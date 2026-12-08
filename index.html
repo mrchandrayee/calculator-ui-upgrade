@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Basic and premium calculator UI built with HTML, CSS and JavaScript.">
+<title>Calculator UI Upgrade</title><link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="heading"><h1>CALCULATOR UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+  <section class="calculators">
+    <div class="calculator-column">
+      <h2>BASIC CALCULATOR UI</h2>
+      <div class="calculator basic-calculator" data-calculator="basic">
+        <div class="display"><div class="expression" aria-hidden="true"></div><output class="result" aria-live="polite">0</output></div>
+        <div class="keys basic-keys">
+          <button class="key utility" data-action="clear">AC</button>
+          <button class="key utility" data-action="delete">DEL</button>
+          <button class="key utility" data-action="percent">%</button>
+          <button class="key operator" data-operator="÷">÷</button>
+          <button class="key" data-number="7">7</button><button class="key" data-number="8">8</button><button class="key" data-number="9">9</button><button class="key operator" data-operator="×">×</button>
+          <button class="key" data-number="4">4</button><button class="key" data-number="5">5</button><button class="key" data-number="6">6</button><button class="key operator" data-operator="−">−</button>
+          <button class="key" data-number="1">1</button><button class="key" data-number="2">2</button><button class="key" data-number="3">3</button><button class="key operator" data-operator="+">+</button>
+          <button class="key span-two" data-number="0">0</button><button class="key" data-number=".">.</button><button class="key equals" data-action="equals">=</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="calculator-column">
+      <h2>PREMIUM CALCULATOR UI</h2>
+      <div class="calculator premium-calculator" data-calculator="premium">
+        <div class="display premium-display"><div class="expression" aria-hidden="true"></div><output class="result" aria-live="polite">0</output></div>
+        <div class="keys premium-keys">
+          <button class="key utility" data-action="clear">AC</button>
+          <button class="key utility" data-action="percent">%</button>
+          <button class="key utility" data-action="delete" aria-label="Delete">⌫</button>
+          <button class="key operator" data-operator="÷">÷</button>
+          <button class="key" data-number="7">7</button><button class="key" data-number="8">8</button><button class="key" data-number="9">9</button><button class="key operator" data-operator="×">×</button>
+          <button class="key" data-number="4">4</button><button class="key" data-number="5">5</button><button class="key" data-number="6">6</button><button class="key operator" data-operator="−">−</button>
+          <button class="key" data-number="1">1</button><button class="key" data-number="2">2</button><button class="key" data-number="3">3</button><button class="key operator" data-operator="+">+</button>
+          <button class="key" data-number="0">0</button><button class="key" data-number="00">00</button><button class="key" data-number=".">.</button><button class="key operator" data-operator="=" data-action="equals">=</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <p class="follow">FOLLOW FOR MORE UI INSPIRATION</p>
+
+  <section class="code-preview" aria-label="Code preview">
+    <div class="code-window"><div class="window-bar"><i></i><i></i><i></i><span>HTML</span></div><pre><code>&lt;div class="premium-calculator"&gt;
+  &lt;div class="premium-display"&gt;
+    &lt;div class="expression"&gt;&lt;/div&gt;
+    &lt;output class="result"&gt;0&lt;/output&gt;
+  &lt;/div&gt;
+  &lt;div class="premium-buttons"&gt;
+    &lt;button data-action="clear"&gt;AC&lt;/button&gt;
+    &lt;button data-number="7"&gt;7&lt;/button&gt;
+    &lt;button data-operator="÷"&gt;÷&lt;/button&gt;
+    &lt;button data-action="equals"&gt;=&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    <div class="code-window"><div class="window-bar"><i></i><i></i><i></i><span>CSS</span></div><pre><code>.premium-display {
+  border: 1px solid #d7c8f5;
+  border-radius: 13px;
+  background: linear-gradient(135deg,
+    #fff, #eee5ff);
+  box-shadow: inset 0 2px 5px #b9a6d955;
+}
+.premium-keys .operator {
+  color: #fff;
+  background: linear-gradient(145deg,
+    #a78bfa, #7041e8);
+  box-shadow: 0 3px 7px #6543a755;
+}</code></pre></div>
+    <div class="code-window js-window"><div class="window-bar"><i></i><i></i><i></i><span>JavaScript</span></div><pre><code>buttons.forEach(button =&gt; {
+  button.addEventListener("click", () =&gt; {
+    if (button.dataset.number !== undefined)
+      inputNumber(button.dataset.number);
+    if (button.dataset.operator)
+      chooseOperator(button.dataset.operator);
+  });
+});</code></pre></div>
+  </section>
+  <footer>Basic and premium calculators · Keyboard supported</footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
